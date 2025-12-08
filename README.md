@@ -1,7 +1,6 @@
 # dlkqr
 
-**Efficient and Robust Variable Selection in Large-Scale Data  
-via L<sup>k</sup>-Quantile Regression with Distributed Computation and Inference**
+**Efficient and Robust Variable Selection in Large-Scale Data via L<sup>k</sup>-Quantile Regression with Distributed Computation and Inference**
 
 **Authors:** Abdellah Atanane, Abdallah Mkhadri, Karim Oualkacha  
 **Corresponding:** atanane.abdellah@courrier.uqam.ca
