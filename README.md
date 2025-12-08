@@ -102,7 +102,7 @@ X <- do.call(rbind, X_list)
 Y <- unlist(Y_list)
 
 # Regularization path for penalized L^k-QR
-lambda_seq <- exp(seq(log(1), log(0.05), length.out = 1))
+lambda_seq <- exp(seq(log(1), log(0.05), length.out = 100))
 
 
 ## ============================================================
@@ -121,7 +121,7 @@ fit_cen <- DLkQR(
   X_list_in  = NULL,           # not needed if V_in is provided
   Y_list_in  = NULL,
   U          = 1L,             # ignored for "cen"
-  max_iter   = 1,
+  max_iter   = 50L,
   tau        = 0.5,
   k          = 1.5,
   penalty    = "scad",
@@ -150,8 +150,8 @@ fit_ave <- DLkQR(
   lambda_seq = lambda_seq,
   X_list_in  = X_list,         # distributed design matrices
   Y_list_in  = Y_list,         # distributed responses
-  U          = 1L,             # not relevant for "ave"
-  max_iter   = 1L,
+  U          = 5L,             # not relevant for "ave"
+  max_iter   = 50L,
   tau        = 0.5,
   k          = 1.5,
   penalty    = "scad",
@@ -179,8 +179,8 @@ fit_sub <- DLkQR(
   lambda_seq = lambda_seq,
   X_list_in  = X_list,           # only local data from machine j0
   Y_list_in  = Y_list,
-  U          = 1L,                   
-  max_iter   = 1L,
+  U          = 5L,                   
+  max_iter   = 50L,
   tau        = 0.5,
   k          = 1.5,
   penalty    = "scad",
@@ -211,7 +211,7 @@ fit_csl <- DLkQR(
   X_list_in  = X_list,         # distributed design matrices
   Y_list_in  = Y_list,         # distributed responses
   U          = 5L,             # number of communication rounds
-  max_iter   = 1L,
+  max_iter   = 50L,
   tau        = 0.5,
   k          = 1.5,
   penalty    = "scad",
@@ -243,7 +243,7 @@ for (i in seq_along(U_vals)) {
     X_list_in  = X_list,
     Y_list_in  = Y_list,
     U          = U_vals[i],
-    max_iter   = 1L,
+    max_iter   = 50L,
     tau        = 0.5,
     k          = 1.5,
     penalty    = "scad",
