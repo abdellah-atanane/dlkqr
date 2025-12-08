@@ -231,7 +231,8 @@ fit_csl <- DLkQR(
 ## communication is the main resource driving accuracy in large-scale
 ## distributed L^k-QR.
 
-U_vals  <- 1:10
+U_vals  <- 1:10 # grid of candidate communication rounds U (from 1 to 10)
+
 ER_vals <- numeric(length(U_vals))
 
 for (i in seq_along(U_vals)) {
