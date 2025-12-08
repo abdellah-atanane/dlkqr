@@ -70,7 +70,7 @@ It supports **communication-efficient learning** and **privacy preservation**, k
 
 ---
 
-# 📥 Installation
+# 📥 Installation and Minimal Examples
 
 ```r
 # install.packages("remotes")
