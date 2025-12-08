@@ -180,7 +180,7 @@ fit_sub <- DLkQR(
   lambda_seq = lambda_seq,
   X_list_in  = X_list,           # only local data from machine j0
   Y_list_in  = Y_list,
-  U          = 1L,                   # can be ignored or set to 1
+  U          = 1L,                   
   max_iter   = 1L,
   tau        = 0.5,
   k          = 1.5,
