@@ -77,3 +77,157 @@ It supports **communication-efficient learning** and **privacy preservation**, k
 remotes::install_github("abdellah-atanane/dlkqr")
 
 library(dlkqr)
+
+library(dlkqr)
+set.seed(1)
+
+## ============================================================
+## Synthetic distributed dataset
+## ============================================================
+V <- 10     # number of machines
+n <- 100    # sample size per machine
+p <- 200    # predictors
+
+# Distributed design matrices
+X_list <- replicate(V, matrix(rnorm(n * p), n, p), simplify = FALSE)
+
+# True sparse coefficients
+beta_true <- c(1, -1, rep(0, p - 2))
+
+# Distributed responses
+Y_list <- lapply(X_list, function(X) as.numeric(X %*% beta_true + rnorm(n)))
+
+# Global data (used only for centralized method)
+X <- do.call(rbind, X_list)
+Y <- unlist(Y_list)
+
+# Regularization path
+lambda_seq <- exp(seq(log(1), log(0.05), length.out = 50))
+
+
+## ============================================================
+## a) AVE — Averaging estimator
+## ============================================================
+fit_ave <- DLkQR(
+  method      = "ave",
+  X           = X,
+  Y           = Y,
+  lambda_seq  = lambda_seq,
+  X_list_in   = X_list,
+  Y_list_in   = Y_list,
+  max_iter    = 50,
+  tau         = 0.5,
+  k           = 1.5,
+  penalty     = "scad",
+  V_in        = V
+)
+
+
+## ============================================================
+## b) CSL — Communication-efficient surrogate likelihood
+## ============================================================
+# Fit a communication-efficient distributed L^k-quantile regression model via CSL. 
+# Local machines keep the raw data; they only exchange compact gradient/parameter
+# summaries with the central server. With just a few communication rounds (U),
+# we recover nearly the same estimator as a full-data L^k-QR fit, but at a
+# fraction of the communication cost.
+
+fit_csl <- DLkQR(
+  method      = "csl",
+  X           = X,
+  Y           = Y,
+  lambda_seq  = lambda_seq,
+  X_list_in   = X_list,
+  Y_list_in   = Y_list,
+  U           = 5,     # communication rounds
+  max_iter    = 50,
+  tau         = 0.5,
+  k           = 1.5,
+  penalty     = "scad",
+  V_in        = V
+)
+
+
+## ============================================================
+## c) SUB — Distributed subsampling
+## ============================================================
+fit_sub <- DLkQR(
+  method      = "sub",
+  X           = X,
+  Y           = Y,
+  lambda_seq  = lambda_seq,
+  X_list_in   = X_list,
+  Y_list_in   = Y_list,
+  U           = 5,
+  max_iter    = 50,
+  tau         = 0.5,
+  k           = 1.5,
+  penalty     = "scad",
+  V_in        = V
+)
+
+
+## ============================================================
+## d) CEN — Centralized benchmark
+## ============================================================
+fit_cen <- DLkQR(
+  method      = "cen",
+  X           = X,
+  Y           = Y,
+  lambda_seq  = lambda_seq,
+  U           = 1,     # ignored
+  max_iter    = 50,
+  tau         = 0.5,
+  k           = 1.5,
+  penalty     = "scad",
+  V_in        = 1
+)
+
+
+## ============================================================
+## ER vs Communication Rounds (U)
+## ============================================================
+## This experiment illustrates the central trade-off of CSL: more communication
+## rounds U improve the statistical accuracy of the distributed estimator.
+## For each U, we refit DLkQR(method="csl") and record the estimation error:
+##          ER(U) = || β̂(U) − β_true ||².
+##
+## The resulting ER(U) curve shows how quickly a small number of rounds
+## is enough to reach near-centralized performance. This highlights that
+## communication is the key resource driving accuracy in large-scale
+## distributed L^k-QR.
+
+U_vals  <- 1:10
+ER_vals <- numeric(length(U_vals))
+
+for (i in seq_along(U_vals)) {
+  csl_fit_U <- DLkQR(
+    method      = "csl",
+    X           = X,
+    Y           = Y,
+    lambda_seq  = lambda_seq,
+    X_list_in   = X_list,
+    Y_list_in   = Y_list,
+    U           = U_vals[i],
+    max_iter    = 50,
+    tau         = 0.5,
+    k           = 1.5,
+    penalty     = "scad",
+    V_in        = V
+  )
+  ER_vals[i] <- sum((csl_fit_U$beta_est - beta_true)^2)
+}
+
+plot(
+  U_vals, ER_vals, type = "b", pch = 19,
+  xlab = "Communication rounds (U)",
+  ylab = "Estimation Error (ER)",
+  main = "ER vs U using CSL — Communication-Efficient L^k-QR"
+)
+
+
+
+
+
+
+
