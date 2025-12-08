@@ -225,6 +225,17 @@ plot(
   main = "ER vs U using CSL — Communication-Efficient L^k-QR"
 )
 
+@misc{atanane2025dlkqr,
+  title        = {dlkqr: Efficient and Robust Variable Selection in Large-Scale Data via L\textsuperscript{k}-Quantile Regression with Distributed Computation and Inference},
+  author       = {Abdellah Atanane and Abdallah Mkhadri and Karim Oualkacha},
+  year         = {2025},
+  howpublished = {\url{https://github.com/abdellah-atanane/dlkqr}},
+  note         = {R package}
+}
+
+
+
+
 
 
 
