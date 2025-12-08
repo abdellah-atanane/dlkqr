@@ -84,7 +84,7 @@ set.seed(1)
 ## ============================================================
 ## Synthetic distributed dataset
 ## ============================================================
-V <- 10     # number of machines
+V <- 15     # number of machines
 n <- 100    # sample size per machine
 p <- 200    # predictors
 
