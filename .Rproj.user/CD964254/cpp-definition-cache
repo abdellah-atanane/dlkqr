@@ -1,0 +1,139 @@
+[
+    {
+        "file": "C:/dlkqr/src/DLkQR.cpp",
+        "file_last_write": 1765219998.0,
+        "definitions": [
+            {
+                "usr": "c:@F@Shrink#&1I#S0_#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "Shrink(const int &, const int &)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 18,
+                "column": 11,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@ell_tau_k#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "ell_tau_k(double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 23,
+                "column": 15,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@ell_prime_s#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "ell_prime_s(double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 31,
+                "column": 15,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@ell_dblprime_s#d#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "ell_dblprime_s(double, double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 38,
+                "column": 15,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@ell_prime_v#&1I#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "ell_prime_v(const int &, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 47,
+                "column": 18,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@ell_dblprime_v#&1I#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "ell_dblprime_v(const int &, double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 57,
+                "column": 18,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@P_prime_lambda#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "P_prime_lambda(double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 70,
+                "column": 8,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@prox_k15_scalar#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "prox_k15_scalar(double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 84,
+                "column": 15,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@prox_k2_scalar#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "prox_k2_scalar(double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 102,
+                "column": 15,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@prox_newton_vec#&1I#d#d#d#I#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "prox_newton_vec(const int &, double, double, double, int, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 108,
+                "column": 11,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@prox_map_vectorized#&I#&1I#d#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "prox_map_vectorized(int &, const int &, double, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 148,
+                "column": 13,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@grad_local_loss#&1I#S0_#S0_#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "grad_local_loss(const int &, const int &, const int &, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 169,
+                "column": 11,
+                "hidden": false
+            },
+            {
+                "usr": "c:@F@parallel_grad_avg#&1I#S0_#S0_#d#d#",
+                "kind": 6,
+                "parent_name": "",
+                "name": "parallel_grad_avg(const int &, const int &, const int &, double, double)",
+                "file": "C:/dlkqr/src/DLkQR.cpp",
+                "line": 180,
+                "column": 18,
+                "hidden": false
+            }
+        ],
+        "hidden": false
+    }
+]

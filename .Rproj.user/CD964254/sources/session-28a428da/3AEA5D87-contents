@@ -1,0 +1,22 @@
+Package: dlkqr
+Type: Package
+Title: Efficient and Robust Variable Selection in Large-Scale Data via Lk-Quantile Regression with Distributed Computation and Inference
+Version: 0.1.0
+Authors@R: 
+    c(
+      person("Abdellah", "Atanane",
+             email = "atanane.abdellah@courrier.uqam.ca",
+             role = c("aut", "cre")),
+      person("Abdallah", "Mkhadri",
+             role = "aut"),
+      person("Karim", "Oualkacha",
+             role = "aut")
+    )
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Imports: Rcpp
+LinkingTo: Rcpp, RcppArmadillo
+SystemRequirements: C++11, OpenMP
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3

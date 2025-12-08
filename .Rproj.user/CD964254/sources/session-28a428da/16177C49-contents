@@ -1,0 +1,4 @@
+useDynLib(dlkqr, .registration = TRUE)
+importFrom(Rcpp, evalCpp)
+export(DLkQR)
+

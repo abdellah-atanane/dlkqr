@@ -1,0 +1,50 @@
+Rcpp::compileAttributes()
+devtools::document()
+devtools::build()
+library(dlkqr)
+
+ls("package:dlkqr")
+file.edit("NAMESPACE")
+
+devtools::document()
+
+library(dlkqr)
+
+Rcpp::compileAttributes()
+devtools::document()
+
+
+
+
+
+library(dlkqr)
+
+set.seed(1)
+n <- 90; p <- 10; V <- 3
+
+X <- matrix(rnorm(n * p), n, p)
+beta_true <- c(1, -1, rep(0, p - 2))
+Y <- as.numeric(X %*% beta_true + rnorm(n))
+
+lambda_seq <- exp(seq(log(1), log(0.5), length.out = 10))
+
+fit_cen <- DLkQR(
+  method      = "sub",
+  X           = X,
+  Y           = Y,
+  lambda_seq  = lambda_seq,
+  U           = 2,
+  max_iter    = 50,
+  tau         = 0.5,
+  k           = 1.5,
+  penalty     = "scad",
+  V_in        = 1
+)
+
+str(fit_cen$beta_est)
+fit_cen$lambda_optimal
+
+
+
+
+
